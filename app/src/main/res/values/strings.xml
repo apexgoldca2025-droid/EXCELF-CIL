@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">EXCELFACIL</string>
+    <string name="tab_form">Formulario</string>
+    <string name="tab_excel">Tabla Excel</string>
+    <string name="tab_designer">Diseñador</string>
+    <string name="tab_web">Web HTML</string>
+    <string name="cd_add_table">Agregar tabla</string>
+    <string name="cd_delete_table">Eliminar tabla</string>
+    <string name="cd_add_column">Agregar columna</string>
+    <string name="cd_delete_column">Eliminar columna</string>
+    <string name="cd_add_row">Nueva fila</string>
+    <string name="cd_delete_row">Eliminar fila</string>
+    <string name="cd_export_xlsx">Exportar Excel XLSX</string>
+    <string name="cd_share_file">Compartir archivo</string>
+    <string name="cd_copy_code">Copiar código HTML</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "EXCELFACIL",
+  "description": "Diseñador dinámico de formularios paso a paso y tablas tipo Excel enlazadas con exportación XLSX y código web HTML/CSS/JS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
