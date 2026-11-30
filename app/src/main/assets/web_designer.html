@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>EXCELFACIL — Base de Datos y Diseñador Excel 2016</title>
   <style>
     :root {
@@ -15,7 +15,7 @@
       --border: #d4d4d4;
       --text: #000000;
       --danger: #c50f1f;
-      --radius: 4px;
+      --radius: 6px;
     }
 
     * {
@@ -29,21 +29,22 @@
       font-family: Arial, Helvetica, sans-serif;
       background: #ffffff;
       color: #000000;
-      line-height: 1.45;
-      padding: 16px;
+      line-height: 1.4;
+      padding: 10px 10px 118px 10px;
     }
 
     .container {
-      max-width: 1280px;
+      max-width: 960px;
       margin: 0 auto;
       display: grid;
-      gap: 14px;
+      gap: 10px;
     }
 
+    /* Compact Header */
     header {
       background: #ffffff;
       color: #000000;
-      padding: 16px 20px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: var(--radius);
@@ -51,39 +52,92 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     header h1 {
-      font-size: 1.35rem;
+      font-size: 1.1rem;
       font-weight: bold;
       color: var(--primary);
+      line-height: 1.15;
     }
 
     header p {
-      font-size: 0.9rem;
+      font-size: 0.76rem;
       color: #000000;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    /* Sheet Selector Bar */
+    .sheet-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #000000;
+      font-weight: bold;
+      font-size: 0.8rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+      border-bottom: 2px solid var(--primary);
     }
 
     .btn {
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 8px 13px;
+      padding: 7px 11px;
       font-weight: bold;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       background: #ffffff;
       color: #000000;
+      min-height: 36px;
     }
 
     .btn-primary {
@@ -117,15 +171,15 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 12px;
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: bold;
       color: #000000;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -134,18 +188,27 @@
       gap: 8px;
     }
 
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: grid;
+      gap: 10px;
+    }
+
     .designer-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .control-box {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -171,7 +234,7 @@
     }
 
     .stepper input {
-      width: 54px;
+      width: 52px;
       text-align: center;
       padding: 6px;
       border: 1px solid var(--border);
@@ -180,47 +243,23 @@
       color: #000000;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      padding: 7px 14px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: #000000;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: var(--primary);
-      border-bottom: 3px solid var(--primary);
-    }
-
     .columns-editor {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 8px;
     }
 
     .col-chip {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 10px;
+      padding: 9px;
       display: grid;
       gap: 6px;
     }
 
     .col-chip label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: bold;
       color: var(--primary);
     }
@@ -232,10 +271,10 @@
     input[type="search"],
     select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border: 1px solid var(--border);
       border-radius: 4px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #ffffff;
       color: #000000;
     }
@@ -243,19 +282,6 @@
     input:focus, select:focus {
       outline: 2px solid var(--primary);
       border-color: transparent;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 920px) {
-      .main-grid {
-        grid-template-columns: 380px 1fr;
-        align-items: start;
-      }
     }
 
     .mode-switch {
@@ -273,7 +299,7 @@
       color: #000000;
       padding: 5px 10px;
       border-radius: 3px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -283,34 +309,66 @@
       color: #ffffff;
     }
 
+    /* Compact multi-column form fields so most boxes are visible on mobile */
     .form-fields {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-top: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .form-fields {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      }
     }
 
     .field-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 7px 9px;
+      border-radius: 5px;
+      padding: 7px 8px;
       display: grid;
       gap: 4px;
+      cursor: text;
+    }
+
+    .field-card:focus-within {
+      border: 2px solid var(--primary);
+      padding: 6px 7px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .cell-ref-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.68rem;
+      font-weight: bold;
+      padding: 1px 5px;
+      border-radius: 3px;
+      flex-shrink: 0;
     }
 
     .field-card label {
       font-weight: bold;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #000000;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      cursor: text;
     }
 
     .field-card input {
-      padding: 6px 8px;
+      padding: 6px 7px;
       font-size: 0.86rem;
+      background: #f8faf9;
     }
 
     .field-card.highlight {
@@ -322,7 +380,7 @@
       background: var(--excel-header);
       border-radius: 3px;
       overflow: hidden;
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
     .progress-fill {
@@ -334,7 +392,7 @@
     .table-tools {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
       align-items: center;
     }
@@ -344,13 +402,14 @@
       border: 1px solid var(--border);
       border-radius: 4px;
       background: #ffffff;
+      -webkit-overflow-scrolling: touch;
     }
 
     table.excel-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
-      font-size: 0.9rem;
+      min-width: 520px;
+      font-size: 0.88rem;
       background: #ffffff;
     }
 
@@ -375,18 +434,18 @@
       color: #000000;
       text-align: center;
       font-weight: bold;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 4px 8px;
       border-bottom: 1px solid var(--border);
     }
 
     .header-title-input {
       width: 100%;
-      min-width: 120px;
+      min-width: 115px;
       border: none !important;
       border-radius: 0 !important;
       background: transparent !important;
-      padding: 8px 10px !important;
+      padding: 8px 9px !important;
       font-weight: bold;
       color: #000000;
     }
@@ -402,7 +461,7 @@
     }
 
     .row-num {
-      width: 46px;
+      width: 44px;
       text-align: center !important;
       font-weight: bold;
       color: #000000 !important;
@@ -413,13 +472,13 @@
 
     .cell-input {
       width: 100%;
-      min-width: 120px;
+      min-width: 115px;
       border: none !important;
       border-radius: 0 !important;
       background: transparent !important;
       color: #000000 !important;
-      padding: 9px 10px !important;
-      font-size: 0.9rem;
+      padding: 8px 9px !important;
+      font-size: 0.88rem;
     }
 
     .cell-input.bold-cell {
@@ -437,18 +496,18 @@
       background: var(--primary-soft);
       color: var(--primary);
       border: 1px solid var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: bold;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 4px;
     }
 
     .status-note {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--primary);
       font-weight: bold;
       margin-top: 8px;
-      min-height: 20px;
+      min-height: 18px;
     }
 
     .quick-row {
@@ -458,94 +517,117 @@
       margin-bottom: 10px;
       align-items: center;
     }
+
+    /* Fixed Bottom Navigation Bar + Footer below icons */
+    .bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px 8px;
+      gap: 4px;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 4px;
+      min-height: 48px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.74rem;
+    }
+
+    .nav-item .nav-icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 14px;
+      border-radius: 16px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item.active .nav-icon-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .bottom-footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      color: #000000;
+      background: #ffffff;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>EXCELFACIL Web — Excel 2016</h1>
-        <p>Base de datos de personal de empresa o unidad militar enlazada en tiempo real con Excel</p>
+      <div class="brand-wrap">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 3h18v18H3V3zm2 4v3h6V7H5zm8 0v3h6V7h-6zM5 12v3h6v-3H5zm8 0v3h6v-3h-6zM5 17v2h6v-2H5zm8 0v2h6v-2h-6z"/>
+          </svg>
+        </span>
+        <div>
+          <h1>EXCELFACIL</h1>
+          <p>Formulario y tabla Excel 2016</p>
+        </div>
       </div>
       <div class="toolbar">
-        <button class="btn btn-primary" onclick="exportExcelXLS()">Exportar Excel (.xls)</button>
-        <button class="btn btn-soft" onclick="exportCSV()">Exportar CSV</button>
+        <button class="btn btn-primary" type="button" onclick="exportExcelXLS()">Excel (.xls)</button>
+        <button class="btn btn-soft" type="button" onclick="exportCSV()">CSV</button>
       </div>
     </header>
 
-    <!-- 1. Diseñador de Tablas y Títulos -->
-    <section class="card">
-      <div class="card-title">
-        <span>1. Estructura y Títulos de Tabla</span>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <span class="badge" id="summaryBadge">1 tabla · 3 columnas</span>
-          <button class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;" onclick="saveFormat()">Guardar formato</button>
-        </div>
-      </div>
+    <!-- Barra rápida de hojas/tablas -->
+    <div class="sheet-bar" id="tableTabs"></div>
 
-      <div class="designer-controls">
-        <div class="control-box">
-          <div>
-            <strong>Cantidad de tablas</strong>
-            <div style="font-size:0.8rem;">Hojas en tu Excel</div>
-          </div>
-          <div class="stepper">
-            <button type="button" onclick="changeTableCount(-1)">-</button>
-            <input type="number" id="tableCountInput" min="1" max="15" value="1" onchange="setTableCount(this.value)" />
-            <button type="button" onclick="changeTableCount(1)">+</button>
-          </div>
-        </div>
-
-        <div class="control-box">
-          <div>
-            <strong>Cantidad de columnas</strong>
-            <div style="font-size:0.8rem;">Ej. 3, 5 o 10 títulos</div>
-          </div>
-          <div class="stepper">
-            <button type="button" onclick="changeColumnCount(-1)">-</button>
-            <input type="number" id="colCountInput" min="1" max="25" value="3" onchange="setColumnCount(this.value)" />
-            <button type="button" onclick="changeColumnCount(1)">+</button>
-          </div>
-        </div>
-
-        <div class="control-box">
-          <div style="width:100%">
-            <label for="activeTableName" style="font-size:0.8rem;font-weight:bold;">Nombre de la tabla activa</label>
-            <input type="text" id="activeTableName" style="font-weight:bold;" oninput="renameActiveTable(this.value)" />
-          </div>
-        </div>
-      </div>
-
-      <div class="quick-row">
-        <span style="font-size:0.82rem;font-weight:bold;">Columnas rápidas:</span>
-        <button class="btn btn-soft" style="padding:5px 10px;font-size:0.78rem;" onclick="setColumnCount(3)">3 columnas</button>
-        <button class="btn btn-soft" style="padding:5px 10px;font-size:0.78rem;" onclick="setColumnCount(5)">5 columnas</button>
-        <button class="btn btn-soft" style="padding:5px 10px;font-size:0.78rem;" onclick="setColumnCount(10)">10 columnas</button>
-      </div>
-
-      <div class="tabs" id="tableTabs"></div>
-      <div class="columns-editor" id="columnsEditor"></div>
-      <div class="status-note" id="designerStatus"></div>
-    </section>
-
-    <!-- 2. Formulario + 3. Tabla Excel Enlazada -->
-    <div class="main-grid">
-      <section class="card">
+    <!-- SECCIÓN 1: FORMULARIO -->
+    <section id="section-form" class="view-section active">
+      <div class="card">
         <div class="card-title">
-          <span>2. Formulario de Registro</span>
+          <span>Formulario · <span id="formTableTitle">Tabla 1</span></span>
           <div class="mode-switch">
-            <button id="btnModeAll" class="active" onclick="setFormMode('all')">Todos</button>
-            <button id="btnModeStep" onclick="setFormMode('step')">Paso a paso</button>
+            <button id="btnModeAll" type="button" class="active" onclick="setFormMode('all')">Todos</button>
+            <button id="btnModeStep" type="button" onclick="setFormMode('step')">Paso a paso</button>
           </div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
           <span class="badge" id="activeRowBadge">Nuevo registro</span>
-          <button class="btn btn-soft" style="padding:6px 10px;font-size:0.8rem;" onclick="clearForm()">Limpiar</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-soft" type="button" style="padding:5px 9px;font-size:0.78rem;" onclick="clearForm()">Limpiar</button>
+            <button class="btn btn-soft" type="button" style="padding:5px 9px;font-size:0.78rem;" onclick="switchSection('excel')">Ver tabla (<span id="formTableRowsCount">0</span>)</button>
+          </div>
         </div>
 
         <div id="stepProgressContainer" style="display:none;">
-          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:bold;">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:bold;">
             <span id="stepLabel">Cuadro 1 de 3</span>
             <span id="stepPercent">33%</span>
           </div>
@@ -556,13 +638,13 @@
 
         <div class="form-fields" id="formFields"></div>
 
-        <div id="stepNav" style="display:none;justify-content:space-between;gap:8px;margin-top:12px;">
-          <button class="btn btn-soft" type="button" onclick="prevStep()">Anterior</button>
-          <button class="btn btn-soft" type="button" onclick="nextStep()">Siguiente</button>
+        <div id="stepNav" style="display:none;justify-content:space-between;gap:8px;margin-top:10px;">
+          <button class="btn btn-soft" type="button" style="flex:1;" onclick="prevStep()">Anterior</button>
+          <button class="btn btn-soft" type="button" style="flex:1;" onclick="nextStep()">Siguiente</button>
         </div>
 
-        <div style="display:flex;gap:8px;margin-top:14px;">
-          <button class="btn btn-primary" style="flex:1;padding:12px;font-size:0.95rem;" type="button" onclick="submitFormToTable()" id="addRowSubmitBtn">
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-primary" style="flex:1;padding:11px;font-size:0.94rem;" type="button" onclick="submitFormToTable()" id="addRowSubmitBtn">
             Agregar
           </button>
         </div>
@@ -570,42 +652,131 @@
         <div class="status-note" id="formStatus">
           Los cuadros vacíos se ignoran; los demás pasan ordenadamente y el formulario queda en blanco.
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="card">
+    <!-- SECCIÓN 2: TABLA EXCEL -->
+    <section id="section-excel" class="view-section">
+      <div class="card">
         <div class="card-title">
-          <span>3. Tabla Excel Modificable (<span id="rowCountBadge">0</span> registros)</span>
+          <span>Tabla Excel (<span id="rowCountBadge">0</span> registros)</span>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-soft" style="padding:6px 10px;font-size:0.8rem;" onclick="addEmptyRow()">+ Fila vacía</button>
+            <button class="btn btn-soft" type="button" style="padding:5px 10px;font-size:0.78rem;" onclick="addEmptyRow()">+ Fila vacía</button>
           </div>
         </div>
 
-        <!-- Barra de formato, alineación, negrilla, búsqueda y orden -->
         <div class="table-tools">
-          <button class="btn btn-soft" id="alignLeftBtn" onclick="setAlignment('left')">Izquierda</button>
-          <button class="btn btn-soft" id="alignCenterBtn" onclick="setAlignment('center')">Centrado</button>
-          <button class="btn btn-soft" id="alignRightBtn" onclick="setAlignment('right')">Derecha</button>
-          <button class="btn btn-soft" id="boldCellsBtn" onclick="toggleBoldCells()"><strong>N</strong> Negrilla datos</button>
+          <button class="btn btn-soft" type="button" id="alignLeftBtn" onclick="setAlignment('left')">Izquierda</button>
+          <button class="btn btn-soft" type="button" id="alignCenterBtn" onclick="setAlignment('center')">Centrado</button>
+          <button class="btn btn-soft" type="button" id="alignRightBtn" onclick="setAlignment('right')">Derecha</button>
+          <button class="btn btn-soft" type="button" id="boldCellsBtn" onclick="toggleBoldCells()"><strong>N</strong> Negrilla datos</button>
 
-          <input type="search" id="searchInput" placeholder="Buscar por nombre, cédula, grado..." style="flex:1;min-width:190px;" oninput="onSearchInput(this.value)" />
+          <input type="search" id="searchInput" placeholder="Buscar por nombre, cédula, grado..." style="flex:1;min-width:170px;" oninput="onSearchInput(this.value)" />
 
-          <select id="sortSelect" style="width:auto;min-width:150px;font-weight:bold;" onchange="onSortChange(this.value)">
+          <select id="sortSelect" style="width:auto;min-width:140px;font-weight:bold;" onchange="onSortChange(this.value)">
             <option value="">Orden original</option>
           </select>
         </div>
 
-        <div id="duplicateWarning" style="color:var(--danger);font-weight:bold;font-size:0.82rem;margin-bottom:8px;display:none;"></div>
+        <div id="duplicateWarning" style="color:var(--danger);font-weight:bold;font-size:0.8rem;margin-bottom:8px;display:none;"></div>
 
         <div class="table-wrap">
           <table class="excel-table" id="excelTable"></table>
         </div>
-        <p style="font-size:0.82rem;margin-top:8px;">
-          <strong>Tip:</strong> Edita los títulos en el encabezado verde o cualquier celda con un clic; toca el número de fila para cargarla en el formulario.
+        <p style="font-size:0.78rem;margin-top:8px;">
+          <strong>Tip:</strong> Toca un título o celda para editarlo directamente; toca el número de fila para cargarla en el formulario.
         </p>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <footer style="text-align:center;padding:12px;border-top:2px solid var(--primary);background:#ffffff;color:#000000;font-weight:bold;font-size:0.88rem;">
+    <!-- SECCIÓN 3: DISEÑADOR DE TABLAS Y COLUMNAS -->
+    <section id="section-designer" class="view-section">
+      <div class="card">
+        <div class="card-title">
+          <span>Diseñador de Tablas y Columnas</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge" id="summaryBadge">1 tabla · 3 columnas</span>
+            <button class="btn btn-primary" type="button" style="padding:6px 11px;font-size:0.8rem;" onclick="saveFormat()">Guardar formato</button>
+          </div>
+        </div>
+
+        <div class="designer-controls">
+          <div class="control-box">
+            <div>
+              <strong>Cantidad de tablas</strong>
+              <div style="font-size:0.78rem;">Hojas en tu Excel</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeTableCount(-1)">-</button>
+              <input type="number" id="tableCountInput" min="1" max="15" value="1" onchange="setTableCount(this.value)" />
+              <button type="button" onclick="changeTableCount(1)">+</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <div>
+              <strong>Cantidad de columnas</strong>
+              <div style="font-size:0.78rem;">Ej. 3, 5 o 10 títulos</div>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="changeColumnCount(-1)">-</button>
+              <input type="number" id="colCountInput" min="1" max="25" value="3" onchange="setColumnCount(this.value)" />
+              <button type="button" onclick="changeColumnCount(1)">+</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <div style="width:100%">
+              <label for="activeTableName" style="font-size:0.78rem;font-weight:bold;">Nombre de la tabla activa</label>
+              <input type="text" id="activeTableName" style="font-weight:bold;" oninput="renameActiveTable(this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <span style="font-size:0.8rem;font-weight:bold;">Columnas rápidas:</span>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px;font-size:0.76rem;" onclick="setColumnCount(3)">3 columnas</button>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px;font-size:0.76rem;" onclick="setColumnCount(5)">5 columnas</button>
+          <button class="btn btn-soft" type="button" style="padding:5px 10px;font-size:0.76rem;" onclick="setColumnCount(10)">10 columnas</button>
+        </div>
+
+        <div class="columns-editor" id="columnsEditor"></div>
+        <div class="status-note" id="designerStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Barra inferior fija con iconos de navegación y pie de página debajo -->
+  <div class="bottom-dock">
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" id="nav-form" onclick="switchSection('form')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+        </span>
+        <span>Formulario</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-excel" onclick="switchSection('excel')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 3h18v18H3V3zm2 4v3h6V7H5zm8 0v3h6V7h-6zM5 12v3h6v-3H5zm8 0v3h6v-3h-6zM5 17v2h6v-2H5zm8 0v2h6v-2h-6z"/>
+          </svg>
+        </span>
+        <span>Tabla Excel</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-designer" onclick="switchSection('designer')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+          </svg>
+        </span>
+        <span>Diseñador</span>
+      </button>
+    </nav>
+    <footer class="bottom-footer">
       Desarrollado por Alfredo Belandria
     </footer>
   </div>
@@ -614,6 +785,7 @@
     const STORAGE_KEY = "tablaform_web_state_v3";
 
     let state = loadState() || {
+      activeSection: "form",
       activeTableIndex: 0,
       editingRowIndex: null,
       formMode: "all",
@@ -660,6 +832,7 @@
             : [{ name: "Nombre", type: "text" }],
           rows: Array.isArray(t.rows) ? t.rows.map(r => Array.isArray(r) ? r : []) : []
         }));
+        if (!["form", "excel", "designer"].includes(parsed.activeSection)) parsed.activeSection = "form";
         if (typeof parsed.activeTableIndex !== "number") parsed.activeTableIndex = 0;
         if (typeof parsed.stepIndex !== "number") parsed.stepIndex = 0;
         if (parsed.formMode !== "all" && parsed.formMode !== "step") parsed.formMode = "all";
@@ -668,6 +841,22 @@
       } catch (e) {
         return null;
       }
+    }
+
+    function switchSection(section) {
+      if (!["form", "excel", "designer"].includes(section)) section = "form";
+      state.activeSection = section;
+      saveState();
+      renderNavigation();
+      window.scrollTo(0, 0);
+    }
+
+    function renderNavigation() {
+      const sec = state.activeSection || "form";
+      ["form", "excel", "designer"].forEach(name => {
+        document.getElementById("section-" + name).classList.toggle("active", name === sec);
+        document.getElementById("nav-" + name).classList.toggle("active", name === sec);
+      });
     }
 
     function getActiveTable() {
@@ -792,10 +981,11 @@
       const tabsEl = document.getElementById("tableTabs");
       const active = getActiveTable();
       const btns = tabsEl.querySelectorAll(".tab-btn");
+      const label = (active.name || "").trim() || "Tabla";
       if (btns[state.activeTableIndex]) {
-        const label = (active.name || "").trim() || "Tabla";
         btns[state.activeTableIndex].textContent = `${label} (${active.rows.length})`;
       }
+      document.getElementById("formTableTitle").textContent = label;
     }
 
     function updateColumn(colIdx, key, value, source) {
@@ -874,6 +1064,7 @@
       table.rows.push(new Array(table.columns.length).fill(""));
       saveState();
       renderTabs();
+      renderForm();
       renderTable();
     }
 
@@ -899,6 +1090,7 @@
       saveState();
       renderForm();
       renderTable();
+      switchSection("form");
     }
 
     function deleteRow(rowIdx) {
@@ -938,6 +1130,7 @@
       tabsEl.innerHTML = "";
       state.tables.forEach((t, idx) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "tab-btn" + (idx === state.activeTableIndex ? " active" : "");
         const displayName = (t.name || "").trim() || `Tabla ${idx + 1}`;
         btn.textContent = `${displayName} (${t.rows.length})`;
@@ -945,10 +1138,23 @@
         tabsEl.appendChild(btn);
       });
 
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "tab-btn";
+      addBtn.style.borderColor = "var(--primary)";
+      addBtn.style.color = "var(--primary)";
+      addBtn.textContent = "+ Nueva tabla";
+      addBtn.onclick = () => {
+        setTableCount(state.tables.length + 1);
+        selectTable(state.tables.length - 1);
+      };
+      tabsEl.appendChild(addBtn);
+
       const active = getActiveTable();
       document.getElementById("tableCountInput").value = state.tables.length;
       document.getElementById("colCountInput").value = active.columns.length;
       document.getElementById("activeTableName").value = active.name;
+      document.getElementById("formTableTitle").textContent = (active.name || "").trim() || "Tabla";
       document.getElementById("summaryBadge").textContent =
         `${state.tables.length} ${state.tables.length === 1 ? "tabla" : "tablas"} · ${active.columns.length} columnas`;
     }
@@ -981,8 +1187,12 @@
     function renderForm() {
       const table = getActiveTable();
       const isEditing = state.editingRowIndex !== null && table.rows[state.editingRowIndex];
+      const nextExcelRow = isEditing ? (state.editingRowIndex + 2) : (table.rows.length + 2);
+
       document.getElementById("activeRowBadge").textContent =
-        isEditing ? `Editando Fila #${state.editingRowIndex + 1}` : "Nuevo registro";
+        isEditing ? `Editando Fila #${state.editingRowIndex + 1}` : `Nuevo · Fila #${table.rows.length + 1}`;
+      document.getElementById("formTableRowsCount").textContent = table.rows.length;
+      document.getElementById("formTableTitle").textContent = (table.name || "").trim() || "Tabla";
       document.getElementById("addRowSubmitBtn").textContent =
         isEditing ? "Actualizar fila y limpiar" : "Agregar";
 
@@ -1004,7 +1214,7 @@
       }
 
       const fieldsEl = document.getElementById("formFields");
-      fieldsEl.style.gridTemplateColumns = isStep ? "1fr" : "repeat(auto-fill, minmax(160px, 1fr))";
+      fieldsEl.style.gridTemplateColumns = isStep ? "1fr" : "";
       fieldsEl.innerHTML = "";
 
       table.columns.forEach((col, idx) => {
@@ -1012,12 +1222,17 @@
         const card = document.createElement("div");
         card.className = "field-card" + (isStep ? " highlight" : "");
         const val = state.draft[idx] || "";
+        const cellRef = `${colLetter(idx)}${nextExcelRow}`;
         card.innerHTML = `
-          <label>${colLetter(idx)} · ${escapeHtml(col.name || "Columna")}</label>
-          <input type="${col.type}" value="${escapeAttr(val)}" placeholder="Opcional: escribe ${escapeAttr(col.name)}..." />
+          <div class="field-label-row">
+            <span class="cell-ref-tag">${cellRef}</span>
+            <label title="${escapeAttr(col.name || "Columna")}">${escapeHtml(col.name || "Columna")}</label>
+          </div>
+          <input type="${col.type}" value="${escapeAttr(val)}" placeholder="Escribir..." />
         `;
         const input = card.querySelector("input");
         input.oninput = (e) => onDraftInput(idx, e.target.value);
+        card.onclick = () => input.focus();
         fieldsEl.appendChild(card);
       });
     }
@@ -1100,7 +1315,7 @@
 
       if (indexedRows.length === 0) {
         html += `<tr><td colspan="${table.columns.length + 2}" style="padding:18px;text-align:center;">
-          ${query ? "No se encontraron coincidencias." : "Sin filas aún. Llena los cuadros que necesites en el formulario y pulsa <strong>Agregar</strong>."}
+          ${query ? "No se encontraron coincidencias." : "Sin filas aún. Ve a <strong>Formulario</strong>, llena los cuadros y pulsa <strong>Agregar</strong>."}
         </td></tr>`;
       } else {
         indexedRows.forEach(({ row, originalIndex }) => {
@@ -1111,7 +1326,7 @@
             const val = row[cIdx] || "";
             html += `<td><input class="cell-input${boldClass}" style="text-align:${align};" type="text" value="${escapeAttr(val)}" oninput="onCellInput(${originalIndex}, ${cIdx}, this.value)" /></td>`;
           });
-          html += `<td style="text-align:center;padding:4px;"><button class="btn btn-danger" style="padding:5px 9px;font-size:0.75rem;" onclick="deleteRow(${originalIndex})">Borrar</button></td>`;
+          html += `<td style="text-align:center;padding:4px;"><button class="btn btn-danger" type="button" style="padding:5px 9px;font-size:0.75rem;" onclick="deleteRow(${originalIndex})">Borrar</button></td>`;
           html += "</tr>";
         });
       }
@@ -1128,6 +1343,7 @@
     }
 
     function renderAll() {
+      renderNavigation();
       renderTabs();
       renderColumnsEditor();
       renderForm();
