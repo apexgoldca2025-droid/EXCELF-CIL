@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXCELFACIL — Base de Datos y Diseñador Excel 2016</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --excel-header: #f3f3f3;
+      --primary: #217346;
+      --primary-dark: #185c37;
+      --primary-soft: #e9f5ee;
+      --border: #d4d4d4;
+      --text: #000000;
+      --danger: #c50f1f;
+      --radius: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    header {
+      background: #ffffff;
+      color: #000000;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #000000;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 13px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: #ffffff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-soft.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: #ffffff;
+      border-color: #f1b0b7;
+      color: var(--danger);
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .designer-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .control-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .stepper input {
+      width: 54px;
+      text-align: center;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #000000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .columns-editor {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .col-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .col-chip label {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="email"],
+    input[type="search"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 920px) {
+      .main-grid {
+        grid-template-columns: 380px 1fr;
+        align-items: start;
+      }
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px;
+      gap: 4px;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: #000000;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .form-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .field-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 9px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .field-card label {
+      font-weight: bold;
+      font-size: 0.78rem;
+      color: #000000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .field-card input {
+      padding: 6px 8px;
+      font-size: 0.86rem;
+    }
+
+    .field-card.highlight {
+      border: 2px solid var(--primary);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--excel-header);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #ffffff;
+    }
+
+    table.excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    .excel-table th,
+    .excel-table td {
+      border: 1px solid var(--border);
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .excel-table thead th {
+      background: var(--primary-soft);
+      color: #000000;
+      font-weight: bold;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .excel-table thead th.col-letter {
+      background: var(--excel-header);
+      color: #000000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-title-input {
+      width: 100%;
+      min-width: 120px;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      padding: 8px 10px !important;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .header-title-input:focus {
+      outline: 2px solid var(--primary) !important;
+      outline-offset: -2px;
+      background: #ffffff !important;
+    }
+
+    .excel-table tbody tr.selected-row td {
+      background: var(--primary-soft);
+    }
+
+    .row-num {
+      width: 46px;
+      text-align: center !important;
+      font-weight: bold;
+      color: #000000 !important;
+      background: var(--excel-header) !important;
+      cursor: pointer;
+      padding: 8px !important;
+    }
+
+    .cell-input {
+      width: 100%;
+      min-width: 120px;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #000000 !important;
+      padding: 9px 10px !important;
+      font-size: 0.9rem;
+    }
+
+    .cell-input.bold-cell {
+      font-weight: bold;
+    }
+
+    .cell-input:focus {
+      outline: 2px solid var(--primary) !important;
+      outline-offset: -2px;
+      background: #ffffff !important;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>EXCELFACIL Web — Excel 2016</h1>
+        <p>Base de datos de personal de empresa o unidad militar enlazada en tiempo real con Excel</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="exportExcelXLS()">Exportar Excel (.xls)</button>
+        <button class="btn btn-soft" onclick="exportCSV()">Exportar CSV</button>
+      </div>
+    </header>
+
+    <!-- 1. Diseñador de Tablas y Títulos -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Estructura y Títulos de Tabla</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge" id="summaryBadge">1 tabla · 3 columnas</span>
+          <button class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;" onclick="saveFormat()">Guardar formato</button>
+        </div>
+      </div>
+
+      <div class="designer-controls">
+        <div class="control-box">
+          <div>
+            <strong>Cantidad de tablas</strong>
+            <div style="font-size:0.8rem;">Hojas en tu Excel</div>
+          </div>
+          <div class="stepper">
+            <button type="button" onclick="changeTableCount(-1)">-</button>
+            <input type="number" id="tableCountInput" min="1" max="15" value="1" onchange="setTableCount(this.value)" />
+            <button type="button" onclick="changeTableCount(1)">+</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div>
+            <strong>Cantidad de columnas</strong>
+            <div style="font-size:0.8rem;">Ej. 3, 5 o 10 títulos</div>
+          </div>
+          <div class="stepper">
+            <button type="button" onclick="changeColumnCount(-1)">-</button>
+            <input type="number" id="colCountInput" min="1" max="25" value="3" onchange="setColumnCount(this.value)" />
+            <button type="button" onclick="changeColumnCount(1)">+</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div style="width:100%">
+            <label for="activeTableName" style="font-size:0.8rem;font-weight:bold;">Nombre de la tabla activa</label>
+            <input type="text" id="activeTableName" style="font-weight:bold;" oninput="renameActiveTable(this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-row">
+        <span style="font-size:0.82rem;font-weight:bold;">Columnas rápidas:</span>
+        <button class="btn btn-soft" style="padding:5px 10px;font-size:0.78rem;" onclick="setColumnCount(3)">3 columnas</button>
+        <button class="btn btn-soft" style="padding:5px 10px;font-size:0.78rem;" onclick="setColumnCount(5)">5 columnas</button>
+        <button class="btn btn-soft" style="padding:5px 10px;font-size:0.78rem;" onclick="setColumnCount(10)">10 columnas</button>
+      </div>
+
+      <div class="tabs" id="tableTabs"></div>
+      <div class="columns-editor" id="columnsEditor"></div>
+      <div class="status-note" id="designerStatus"></div>
+    </section>
+
+    <!-- 2. Formulario + 3. Tabla Excel Enlazada -->
+    <div class="main-grid">
+      <section class="card">
+        <div class="card-title">
+          <span>2. Formulario de Registro</span>
+          <div class="mode-switch">
+            <button id="btnModeAll" class="active" onclick="setFormMode('all')">Todos</button>
+            <button id="btnModeStep" onclick="setFormMode('step')">Paso a paso</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="badge" id="activeRowBadge">Nuevo registro</span>
+          <button class="btn btn-soft" style="padding:6px 10px;font-size:0.8rem;" onclick="clearForm()">Limpiar</button>
+        </div>
+
+        <div id="stepProgressContainer" style="display:none;">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:bold;">
+            <span id="stepLabel">Cuadro 1 de 3</span>
+            <span id="stepPercent">33%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:33%"></div>
+          </div>
+        </div>
+
+        <div class="form-fields" id="formFields"></div>
+
+        <div id="stepNav" style="display:none;justify-content:space-between;gap:8px;margin-top:12px;">
+          <button class="btn btn-soft" type="button" onclick="prevStep()">Anterior</button>
+          <button class="btn btn-soft" type="button" onclick="nextStep()">Siguiente</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button class="btn btn-primary" style="flex:1;padding:12px;font-size:0.95rem;" type="button" onclick="submitFormToTable()" id="addRowSubmitBtn">
+            Agregar
+          </button>
+        </div>
+
+        <div class="status-note" id="formStatus">
+          Los cuadros vacíos se ignoran; los demás pasan ordenadamente y el formulario queda en blanco.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>3. Tabla Excel Modificable (<span id="rowCountBadge">0</span> registros)</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-soft" style="padding:6px 10px;font-size:0.8rem;" onclick="addEmptyRow()">+ Fila vacía</button>
+          </div>
+        </div>
+
+        <!-- Barra de formato, alineación, negrilla, búsqueda y orden -->
+        <div class="table-tools">
+          <button class="btn btn-soft" id="alignLeftBtn" onclick="setAlignment('left')">Izquierda</button>
+          <button class="btn btn-soft" id="alignCenterBtn" onclick="setAlignment('center')">Centrado</button>
+          <button class="btn btn-soft" id="alignRightBtn" onclick="setAlignment('right')">Derecha</button>
+          <button class="btn btn-soft" id="boldCellsBtn" onclick="toggleBoldCells()"><strong>N</strong> Negrilla datos</button>
+
+          <input type="search" id="searchInput" placeholder="Buscar por nombre, cédula, grado..." style="flex:1;min-width:190px;" oninput="onSearchInput(this.value)" />
+
+          <select id="sortSelect" style="width:auto;min-width:150px;font-weight:bold;" onchange="onSortChange(this.value)">
+            <option value="">Orden original</option>
+          </select>
+        </div>
+
+        <div id="duplicateWarning" style="color:var(--danger);font-weight:bold;font-size:0.82rem;margin-bottom:8px;display:none;"></div>
+
+        <div class="table-wrap">
+          <table class="excel-table" id="excelTable"></table>
+        </div>
+        <p style="font-size:0.82rem;margin-top:8px;">
+          <strong>Tip:</strong> Edita los títulos en el encabezado verde o cualquier celda con un clic; toca el número de fila para cargarla en el formulario.
+        </p>
+      </section>
+    </div>
+
+    <footer style="text-align:center;padding:12px;border-top:2px solid var(--primary);background:#ffffff;color:#000000;font-weight:bold;font-size:0.88rem;">
+      Desarrollado por Alfredo Belandria
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tablaform_web_state_v3";
+
+    let state = loadState() || {
+      activeTableIndex: 0,
+      editingRowIndex: null,
+      formMode: "all",
+      stepIndex: 0,
+      searchQuery: "",
+      sortColumnIndex: "",
+      draft: {},
+      tables: [
+        {
+          name: "Tabla 1",
+          alignment: "left",
+          boldCells: false,
+          columns: [
+            { name: "Nombre", type: "text" },
+            { name: "Apellido", type: "text" },
+            { name: "Valor", type: "text" }
+          ],
+          rows: []
+        }
+      ]
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.tables) || parsed.tables.length === 0) return null;
+        parsed.tables = parsed.tables.map((t, idx) => ({
+          name: typeof t.name === "string" ? t.name : "Tabla " + (idx + 1),
+          alignment: ["left", "center", "right"].includes(t.alignment) ? t.alignment : "left",
+          boldCells: !!t.boldCells,
+          columns: Array.isArray(t.columns) && t.columns.length > 0
+            ? t.columns.map((c, cIdx) => ({
+                name: typeof c.name === "string" ? c.name : "Título " + (cIdx + 1),
+                type: ["text", "number", "date", "email"].includes(c.type) ? c.type : "text"
+              }))
+            : [{ name: "Nombre", type: "text" }],
+          rows: Array.isArray(t.rows) ? t.rows.map(r => Array.isArray(r) ? r : []) : []
+        }));
+        if (typeof parsed.activeTableIndex !== "number") parsed.activeTableIndex = 0;
+        if (typeof parsed.stepIndex !== "number") parsed.stepIndex = 0;
+        if (parsed.formMode !== "all" && parsed.formMode !== "step") parsed.formMode = "all";
+        if (!parsed.draft || typeof parsed.draft !== "object") parsed.draft = {};
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getActiveTable() {
+      if (state.activeTableIndex >= state.tables.length) state.activeTableIndex = 0;
+      const t = state.tables[state.activeTableIndex];
+      if (!t.alignment) t.alignment = "left";
+      if (typeof t.boldCells !== "boolean") t.boldCells = false;
+      return t;
+    }
+
+    function colLetter(index) {
+      let s = "";
+      let n = index;
+      while (n >= 0) {
+        s = String.fromCharCode((n % 26) + 65) + s;
+        n = Math.floor(n / 26) - 1;
+      }
+      return s;
+    }
+
+    function saveFormat() {
+      saveState();
+      const note = document.getElementById("designerStatus");
+      note.textContent = "Formato de tabla y títulos guardado automáticamente.";
+      setTimeout(() => { note.textContent = ""; }, 2600);
+      renderAll();
+    }
+
+    function setAlignment(align) {
+      getActiveTable().alignment = align;
+      saveState();
+      renderTableTools();
+      renderTable();
+    }
+
+    function toggleBoldCells() {
+      const t = getActiveTable();
+      t.boldCells = !t.boldCells;
+      saveState();
+      renderTableTools();
+      renderTable();
+    }
+
+    function onSearchInput(val) {
+      state.searchQuery = val || "";
+      renderTable();
+    }
+
+    function onSortChange(val) {
+      state.sortColumnIndex = val;
+      renderTable();
+    }
+
+    function setTableCount(val) {
+      const target = Math.max(1, Math.min(15, parseInt(val, 10) || 1));
+      while (state.tables.length < target) {
+        const idx = state.tables.length + 1;
+        state.tables.push({
+          name: "Tabla " + idx,
+          alignment: "left",
+          boldCells: false,
+          columns: [
+            { name: "Nombre", type: "text" },
+            { name: "Apellido", type: "text" },
+            { name: "Valor", type: "text" }
+          ],
+          rows: []
+        });
+      }
+      if (state.tables.length > target) {
+        state.tables.length = target;
+        if (state.activeTableIndex >= target) {
+          state.activeTableIndex = target - 1;
+          state.editingRowIndex = null;
+          state.draft = {};
+          state.stepIndex = 0;
+        }
+      }
+      saveState();
+      renderAll();
+    }
+
+    function changeTableCount(delta) {
+      setTableCount(state.tables.length + delta);
+    }
+
+    function setColumnCount(val) {
+      const table = getActiveTable();
+      const target = Math.max(1, Math.min(25, parseInt(val, 10) || 1));
+      while (table.columns.length < target) {
+        const idx = table.columns.length + 1;
+        table.columns.push({ name: "Título " + idx, type: "text" });
+        table.rows.forEach(r => r.push(""));
+      }
+      if (table.columns.length > target) {
+        table.columns.length = target;
+        table.rows.forEach(r => { r.length = target; });
+        if (state.stepIndex >= target) state.stepIndex = target - 1;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function changeColumnCount(delta) {
+      setColumnCount(getActiveTable().columns.length + delta);
+    }
+
+    function selectTable(index) {
+      state.activeTableIndex = index;
+      state.editingRowIndex = null;
+      state.draft = {};
+      state.stepIndex = 0;
+      state.searchQuery = "";
+      state.sortColumnIndex = "";
+      saveState();
+      renderAll();
+    }
+
+    function renameActiveTable(newName) {
+      getActiveTable().name = newName;
+      saveState();
+      const tabsEl = document.getElementById("tableTabs");
+      const active = getActiveTable();
+      const btns = tabsEl.querySelectorAll(".tab-btn");
+      if (btns[state.activeTableIndex]) {
+        const label = (active.name || "").trim() || "Tabla";
+        btns[state.activeTableIndex].textContent = `${label} (${active.rows.length})`;
+      }
+    }
+
+    function updateColumn(colIdx, key, value, source) {
+      const table = getActiveTable();
+      table.columns[colIdx][key] = value;
+      saveState();
+      renderForm();
+      renderTableTools();
+      if (source !== "tableHeader") renderTable();
+      if (source !== "designer") renderColumnsEditor();
+    }
+
+    function setFormMode(mode) {
+      state.formMode = mode;
+      saveState();
+      renderForm();
+    }
+
+    function clearForm() {
+      state.editingRowIndex = null;
+      state.draft = {};
+      state.stepIndex = 0;
+      saveState();
+      renderForm();
+      renderTable();
+    }
+
+    function onDraftInput(colIdx, value) {
+      state.draft[colIdx] = value;
+      saveState();
+    }
+
+    function submitFormToTable() {
+      const table = getActiveTable();
+      const newValues = table.columns.map((_, idx) => {
+        const raw = state.draft[idx];
+        return raw !== undefined && raw !== null ? String(raw) : "";
+      });
+
+      const hasAnyValue = newValues.some(v => v.trim() !== "");
+      const statusEl = document.getElementById("formStatus");
+
+      if (!hasAnyValue) {
+        statusEl.textContent = "Escribe al menos un dato en algún cuadro antes de pulsar Agregar.";
+        return;
+      }
+
+      if (state.editingRowIndex !== null && table.rows[state.editingRowIndex]) {
+        table.columns.forEach((_, idx) => {
+          const val = newValues[idx];
+          if (val.trim() !== "") {
+            table.rows[state.editingRowIndex][idx] = val;
+          }
+        });
+        statusEl.textContent = `Registro #${state.editingRowIndex + 1} actualizado. Formulario en blanco.`;
+      } else {
+        const row = table.columns.map((_, idx) => {
+          const val = newValues[idx];
+          return val.trim() !== "" ? val : "";
+        });
+        table.rows.push(row);
+        statusEl.textContent = `Registro #${table.rows.length} agregado. Formulario en blanco listo.`;
+      }
+
+      state.editingRowIndex = null;
+      state.draft = {};
+      state.stepIndex = 0;
+      saveState();
+      renderTabs();
+      renderForm();
+      renderTable();
+    }
+
+    function addEmptyRow() {
+      const table = getActiveTable();
+      table.rows.push(new Array(table.columns.length).fill(""));
+      saveState();
+      renderTabs();
+      renderTable();
+    }
+
+    function onCellInput(rowIdx, colIdx, value) {
+      const table = getActiveTable();
+      table.rows[rowIdx][colIdx] = value;
+      saveState();
+      if (state.editingRowIndex === rowIdx) {
+        state.draft[colIdx] = value;
+        renderForm();
+      }
+      checkDuplicates();
+    }
+
+    function selectRowForForm(rowIdx) {
+      const table = getActiveTable();
+      const row = table.rows[rowIdx] || [];
+      state.editingRowIndex = rowIdx;
+      state.draft = {};
+      table.columns.forEach((_, idx) => {
+        state.draft[idx] = row[idx] || "";
+      });
+      saveState();
+      renderForm();
+      renderTable();
+    }
+
+    function deleteRow(rowIdx) {
+      const table = getActiveTable();
+      table.rows.splice(rowIdx, 1);
+      if (state.editingRowIndex === rowIdx) {
+        state.editingRowIndex = null;
+        state.draft = {};
+      } else if (state.editingRowIndex > rowIdx) {
+        state.editingRowIndex--;
+      }
+      saveState();
+      renderTabs();
+      renderForm();
+      renderTable();
+    }
+
+    function prevStep() {
+      if (state.stepIndex > 0) {
+        state.stepIndex--;
+        saveState();
+        renderForm();
+      }
+    }
+
+    function nextStep() {
+      const table = getActiveTable();
+      if (state.stepIndex < table.columns.length - 1) {
+        state.stepIndex++;
+        saveState();
+        renderForm();
+      }
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tableTabs");
+      tabsEl.innerHTML = "";
+      state.tables.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (idx === state.activeTableIndex ? " active" : "");
+        const displayName = (t.name || "").trim() || `Tabla ${idx + 1}`;
+        btn.textContent = `${displayName} (${t.rows.length})`;
+        btn.onclick = () => selectTable(idx);
+        tabsEl.appendChild(btn);
+      });
+
+      const active = getActiveTable();
+      document.getElementById("tableCountInput").value = state.tables.length;
+      document.getElementById("colCountInput").value = active.columns.length;
+      document.getElementById("activeTableName").value = active.name;
+      document.getElementById("summaryBadge").textContent =
+        `${state.tables.length} ${state.tables.length === 1 ? "tabla" : "tablas"} · ${active.columns.length} columnas`;
+    }
+
+    function renderColumnsEditor() {
+      const table = getActiveTable();
+      const editor = document.getElementById("columnsEditor");
+      editor.innerHTML = "";
+      table.columns.forEach((col, idx) => {
+        const box = document.createElement("div");
+        box.className = "col-chip";
+        box.innerHTML = `
+          <label>Columna ${colLetter(idx)}</label>
+          <input type="text" style="font-weight:bold;" value="${escapeAttr(col.name)}" placeholder="Título de columna" />
+          <select>
+            <option value="text" ${col.type === "text" ? "selected" : ""}>Texto</option>
+            <option value="number" ${col.type === "number" ? "selected" : ""}>Número</option>
+            <option value="date" ${col.type === "date" ? "selected" : ""}>Fecha</option>
+            <option value="email" ${col.type === "email" ? "selected" : ""}>Correo</option>
+          </select>
+        `;
+        const nameInput = box.querySelector("input");
+        const typeSelect = box.querySelector("select");
+        nameInput.oninput = (e) => updateColumn(idx, "name", e.target.value, "designer");
+        typeSelect.onchange = (e) => updateColumn(idx, "type", e.target.value, "designer");
+        editor.appendChild(box);
+      });
+    }
+
+    function renderForm() {
+      const table = getActiveTable();
+      const isEditing = state.editingRowIndex !== null && table.rows[state.editingRowIndex];
+      document.getElementById("activeRowBadge").textContent =
+        isEditing ? `Editando Fila #${state.editingRowIndex + 1}` : "Nuevo registro";
+      document.getElementById("addRowSubmitBtn").textContent =
+        isEditing ? "Actualizar fila y limpiar" : "Agregar";
+
+      document.getElementById("btnModeStep").classList.toggle("active", state.formMode === "step");
+      document.getElementById("btnModeAll").classList.toggle("active", state.formMode === "all");
+
+      const isStep = state.formMode === "step";
+      document.getElementById("stepProgressContainer").style.display = isStep ? "block" : "none";
+      document.getElementById("stepNav").style.display = isStep ? "flex" : "none";
+
+      if (state.stepIndex >= table.columns.length) state.stepIndex = 0;
+
+      if (isStep) {
+        const total = table.columns.length;
+        const pct = Math.round(((state.stepIndex + 1) / total) * 100);
+        document.getElementById("stepLabel").textContent = `Cuadro ${state.stepIndex + 1} de ${total}`;
+        document.getElementById("stepPercent").textContent = `${pct}%`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+      }
+
+      const fieldsEl = document.getElementById("formFields");
+      fieldsEl.style.gridTemplateColumns = isStep ? "1fr" : "repeat(auto-fill, minmax(160px, 1fr))";
+      fieldsEl.innerHTML = "";
+
+      table.columns.forEach((col, idx) => {
+        if (isStep && idx !== state.stepIndex) return;
+        const card = document.createElement("div");
+        card.className = "field-card" + (isStep ? " highlight" : "");
+        const val = state.draft[idx] || "";
+        card.innerHTML = `
+          <label>${colLetter(idx)} · ${escapeHtml(col.name || "Columna")}</label>
+          <input type="${col.type}" value="${escapeAttr(val)}" placeholder="Opcional: escribe ${escapeAttr(col.name)}..." />
+        `;
+        const input = card.querySelector("input");
+        input.oninput = (e) => onDraftInput(idx, e.target.value);
+        fieldsEl.appendChild(card);
+      });
+    }
+
+    function renderTableTools() {
+      const table = getActiveTable();
+      document.getElementById("alignLeftBtn").classList.toggle("active", table.alignment === "left");
+      document.getElementById("alignCenterBtn").classList.toggle("active", table.alignment === "center");
+      document.getElementById("alignRightBtn").classList.toggle("active", table.alignment === "right");
+      document.getElementById("boldCellsBtn").classList.toggle("active", !!table.boldCells);
+      document.getElementById("searchInput").value = state.searchQuery || "";
+
+      const sortSelect = document.getElementById("sortSelect");
+      sortSelect.innerHTML = '<option value="">Orden original</option>';
+      table.columns.forEach((col, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `Ordenar: ${col.name}`;
+        if (state.sortColumnIndex === String(idx)) opt.selected = true;
+        sortSelect.appendChild(opt);
+      });
+    }
+
+    function checkDuplicates() {
+      const table = getActiveTable();
+      const warnEl = document.getElementById("duplicateWarning");
+      if (table.columns.length === 0 || table.rows.length < 2) {
+        warnEl.style.display = "none";
+        return;
+      }
+      const seen = new Set();
+      let dupes = 0;
+      table.rows.forEach(r => {
+        const val = (r[0] || "").trim().toLowerCase();
+        if (val && seen.has(val)) dupes++;
+        if (val) seen.add(val);
+      });
+      if (dupes > 0) {
+        warnEl.textContent = `Aviso: ${dupes} registro(s) repetido(s) en "${table.columns[0].name}".`;
+        warnEl.style.display = "block";
+      } else {
+        warnEl.style.display = "none";
+      }
+    }
+
+    function renderTable() {
+      const table = getActiveTable();
+      const el = document.getElementById("excelTable");
+      const align = table.alignment || "left";
+      const boldClass = table.boldCells ? " bold-cell" : "";
+
+      document.getElementById("rowCountBadge").textContent = table.rows.length;
+      checkDuplicates();
+
+      const query = (state.searchQuery || "").trim().toLowerCase();
+      let indexedRows = table.rows.map((row, idx) => ({ row, originalIndex: idx }));
+      if (query) {
+        indexedRows = indexedRows.filter(item =>
+          item.row.some(cell => String(cell || "").toLowerCase().includes(query))
+        );
+      }
+      if (state.sortColumnIndex !== "") {
+        const sIdx = parseInt(state.sortColumnIndex, 10);
+        if (!isNaN(sIdx)) {
+          indexedRows.sort((a, b) =>
+            String(a.row[sIdx] || "").localeCompare(String(b.row[sIdx] || ""), "es", { numeric: true })
+          );
+        }
+      }
+
+      let html = "<thead><tr><th class='col-letter'></th>";
+      table.columns.forEach((_, idx) => {
+        html += `<th class="col-letter">${colLetter(idx)}</th>`;
+      });
+      html += "<th class='col-letter'></th></tr><tr><th style='padding:8px 10px;text-align:center;'>#</th>";
+      table.columns.forEach((col, idx) => {
+        html += `<th><input class="header-title-input" style="text-align:${align};" data-col-header="${idx}" type="text" value="${escapeAttr(col.name || "")}" placeholder="Título ${idx + 1}" /></th>`;
+      });
+      html += "<th style='padding:8px 10px;text-align:center;'>Acción</th></tr></thead><tbody>";
+
+      if (indexedRows.length === 0) {
+        html += `<tr><td colspan="${table.columns.length + 2}" style="padding:18px;text-align:center;">
+          ${query ? "No se encontraron coincidencias." : "Sin filas aún. Llena los cuadros que necesites en el formulario y pulsa <strong>Agregar</strong>."}
+        </td></tr>`;
+      } else {
+        indexedRows.forEach(({ row, originalIndex }) => {
+          const selected = originalIndex === state.editingRowIndex ? "selected-row" : "";
+          html += `<tr class="${selected}">`;
+          html += `<td class="row-num" onclick="selectRowForForm(${originalIndex})">${originalIndex + 1}</td>`;
+          table.columns.forEach((col, cIdx) => {
+            const val = row[cIdx] || "";
+            html += `<td><input class="cell-input${boldClass}" style="text-align:${align};" type="text" value="${escapeAttr(val)}" oninput="onCellInput(${originalIndex}, ${cIdx}, this.value)" /></td>`;
+          });
+          html += `<td style="text-align:center;padding:4px;"><button class="btn btn-danger" style="padding:5px 9px;font-size:0.75rem;" onclick="deleteRow(${originalIndex})">Borrar</button></td>`;
+          html += "</tr>";
+        });
+      }
+
+      html += "</tbody>";
+      el.innerHTML = html;
+
+      el.querySelectorAll("[data-col-header]").forEach(inp => {
+        inp.oninput = (e) => {
+          const cIdx = parseInt(inp.getAttribute("data-col-header"), 10);
+          updateColumn(cIdx, "name", e.target.value, "tableHeader");
+        };
+      });
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderColumnsEditor();
+      renderForm();
+      renderTableTools();
+      renderTable();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    function exportCSV() {
+      const table = getActiveTable();
+      const lines = [];
+      lines.push(table.columns.map(c => `"${String(c.name || "").toUpperCase().replace(/"/g, '""')}"`).join(","));
+      table.rows.forEach(row => {
+        lines.push(table.columns.map((_, i) => `"${String(row[i] || "").replace(/"/g, '""')}"`).join(","));
+      });
+      const baseName = ((table.name || "").trim() || "tabla").replace(/[\\/?*\[\]:]/g, "_");
+      downloadBlob("\uFEFF" + lines.join("\r\n"), `${baseName}.csv`, "text/csv;charset=utf-8;");
+    }
+
+    function exportExcelXLS() {
+      const MIN_CHARS = 14;
+      const MAX_CHARS = 36;
+      const usedSheetNames = new Set();
+
+      const sheetsXml = state.tables.map((t, tIdx) => {
+        const alignCap = (t.alignment || "left");
+        const alignProper = alignCap.charAt(0).toUpperCase() + alignCap.slice(1);
+        const hStyle = "H_" + alignProper;
+
+        const baseSheet = String(t.name || "")
+          .replace(/[\\/?*\[\]:]/g, " ")
+          .trim()
+          .slice(0, 28) || ("Hoja " + (tIdx + 1));
+        let candidate = baseSheet;
+        let suffix = 2;
+        while (usedSheetNames.has(candidate.toLowerCase())) {
+          candidate = baseSheet.slice(0, 25) + "_" + suffix;
+          suffix++;
+        }
+        usedSheetNames.add(candidate.toLowerCase());
+
+        const colCharWidths = t.columns.map((c, idx) => {
+          const hLen = String(c.name || "").toUpperCase().length;
+          let maxData = 0;
+          t.rows.forEach(r => {
+            const val = String(r[idx] || "");
+            if (val.length > maxData) maxData = val.length;
+          });
+          return Math.max(MIN_CHARS, Math.min(MAX_CHARS, Math.max(hLen, maxData) + 4));
+        });
+
+        const colsDef = colCharWidths.map(chars =>
+          `<Column ss:AutoFitWidth="0" ss:Width="${Math.round(chars * 6.8)}"/>`
+        ).join("");
+
+        const headerCells = t.columns.map(c =>
+          `<Cell ss:StyleID="${hStyle}"><Data ss:Type="String">${escapeHtml(String(c.name || "").toUpperCase())}</Data></Cell>`
+        ).join("");
+
+        const dataRows = t.rows.map(r => {
+          const cells = t.columns.map((c, idx) => {
+            const val = String(r[idx] || "");
+            const trimmed = val.trim();
+            if (trimmed === "") {
+              return `<Cell ss:StyleID="Empty"/>`;
+            }
+            const colChars = colCharWidths[idx] || MAX_CHARS;
+            const needsWrap = val.length > (colChars - 2) || val.indexOf("\n") !== -1;
+            const prefix = (t.boldCells ? "B" : "D") + (needsWrap ? "W_" : "_");
+            const dStyle = prefix + alignProper;
+            const isNum = c.type === "number" && Number.isFinite(Number(trimmed));
+            return `<Cell ss:StyleID="${dStyle}"><Data ss:Type="${isNum ? "Number" : "String"}">${escapeHtml(val)}</Data></Cell>`;
+          }).join("");
+          return `<Row>${cells}</Row>`;
+        }).join("");
+
+        const safeSheet = escapeAttr(candidate);
+        return `<Worksheet ss:Name="${safeSheet}"><Table>${colsDef}<Row>${headerCells}</Row>${dataRows}</Table></Worksheet>`;
+      }).join("");
+
+      const allBorders = `<Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+   </Borders>`;
+
+      const styles = `
+  <Style ss:ID="Empty">
+   <Font ss:FontName="Arial" ss:Bold="0" ss:Color="#000000"/>
+  </Style>` + ["Left", "Center", "Right"].map(al => `
+  <Style ss:ID="H_${al}">
+   <Font ss:FontName="Arial" ss:Bold="1" ss:Color="#000000"/>
+   <Alignment ss:Horizontal="${al}" ss:Vertical="Center" ss:WrapText="1"/>
+   <Interior ss:Color="#E9F5EE" ss:Pattern="Solid"/>
+   ${allBorders}
+  </Style>
+  <Style ss:ID="D_${al}">
+   <Font ss:FontName="Arial" ss:Bold="0" ss:Color="#000000"/>
+   <Alignment ss:Horizontal="${al}" ss:Vertical="Center"/>
+   ${allBorders}
+  </Style>
+  <Style ss:ID="DW_${al}">
+   <Font ss:FontName="Arial" ss:Bold="0" ss:Color="#000000"/>
+   <Alignment ss:Horizontal="${al}" ss:Vertical="Center" ss:WrapText="1"/>
+   ${allBorders}
+  </Style>
+  <Style ss:ID="B_${al}">
+   <Font ss:FontName="Arial" ss:Bold="1" ss:Color="#000000"/>
+   <Alignment ss:Horizontal="${al}" ss:Vertical="Center"/>
+   ${allBorders}
+  </Style>
+  <Style ss:ID="BW_${al}">
+   <Font ss:FontName="Arial" ss:Bold="1" ss:Color="#000000"/>
+   <Alignment ss:Horizontal="${al}" ss:Vertical="Center" ss:WrapText="1"/>
+   ${allBorders}
+  </Style>`).join("");
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>${styles}
+ </Styles>
+ ${sheetsXml}
+</Workbook>`;
+
+      downloadBlob(workbookXml, "EXCELFACIL_Excel.xls", "application/vnd.ms-excel");
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

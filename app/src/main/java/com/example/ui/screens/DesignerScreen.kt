@@ -21,13 +21,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.FormatAlignLeft
 import androidx.compose.material.icons.automirrored.filled.FormatAlignRight
+import androidx.compose.material.icons.automirrored.filled.WrapText
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.FormatAlignCenter
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material.icons.filled.WrapText
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -251,7 +251,7 @@ fun DesignerScreen(
                                 onClick = { onSetWrapText(!activeTable.wrapText) },
                                 modifier = Modifier.testTag("designer_wrap_text"),
                                 leadingIcon = {
-                                    Icon(Icons.Filled.WrapText, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Icon(Icons.AutoMirrored.Filled.WrapText, contentDescription = null, modifier = Modifier.size(16.dp))
                                 },
                                 label = { Text("Ajustar texto") },
                                 colors = FilterChipDefaults.filterChipColors(

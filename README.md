@@ -1,34 +1,43 @@
 # EXCELFACIL
 
-Aplicación Android (Kotlin + Jetpack Compose) y diseñador web independiente (HTML + CSS + JavaScript) estilo **Excel 2016** para crear formularios dinámicos enlazados en tiempo real con tablas editables y exportación a Excel.
+Aplicación Android (Kotlin + Jetpack Compose) y versión web independiente (`index.html`, HTML + CSS + JavaScript) estilo **Excel 2016** para crear formularios dinámicos enlazados en tiempo real con tablas editables y exportación a Excel.
 
 ## Características principales
 
-- **Diseñador dinámico de tablas y columnas**: Configura la cantidad de tablas (hojas en Excel) y la cantidad de cuadros/columnas con sus nombres y tipos de dato (`Texto`, `Número`, `Decimal`, `Fecha`, `Correo`).
-- **Formulario de registro compacto y paso a paso**: Muestra la cuadrícula compacta de cuadros con referencia de celda (`A2`, `B2`, etc.), ignora automáticamente los campos vacíos al pulsar **Agregar** y limpia el formulario al instante para el siguiente registro.
-- **Tabla editable estilo Excel 2016**: Fondo blanco, texto negro, acentos en verde Excel, edición directa de celdas y encabezados, selección de alineación (`Izquierda`, `Centrado`, `Derecha`), ajuste de texto, búsqueda, ordenamiento por columna y detección de duplicados en la primera columna.
-- **Exportación profesional a Excel (`.xlsx` y `.csv`)**:
+- **Diseñador dinámico de tablas y columnas**: Configura la cantidad de tablas (hojas en Excel) y la cantidad de cuadros/columnas con sus títulos y tipos de dato (`Texto`, `Número`, `Decimal`, `Fecha`, `Correo`).
+- **Formulario compacto y paso a paso**: Cuadrícula compacta con referencia de celda (`A2`, `B2`, etc.), omisión automática de campos vacíos al pulsar **Agregar** y limpieza automática para el siguiente registro.
+- **Tabla editable estilo Excel 2016**: Fondo blanco, texto negro, acentos en verde Excel, edición directa de celdas y encabezados, alineación (`Izquierda`, `Centrado`, `Derecha`), ajuste de texto, búsqueda, ordenamiento y detección de duplicados.
+- **Exportación a Excel (`.xlsx`, `.xls` y `.csv`)**:
   - Encabezados en **negrita** y **MAYÚSCULAS** automáticas.
   - Bordes completos únicamente en las celdas que contienen texto.
-  - Ajuste automático de ancho de columna (adaptado a correos) con ajuste de línea automático para textos largos.
-- **Versión Web HTML incluida**: Archivo autónomo listo para abrir en cualquier navegador en `app/src/main/assets/web_designer.html` (también visible, copiable y descargable desde la pestaña **Web HTML** de la app).
+  - Ajuste automático de ancho de columna con ajuste de línea automático para textos largos.
 
-## Estructura del proyecto
+## Uso directo en GitHub Pages (Versión Web)
 
-- `app/src/main/java/com/example/` — Código fuente Kotlin, arquitectura MVVM con Room, Compose Material 3 y generador OOXML `.xlsx`.
-- `app/src/main/assets/web_designer.html` — Página web HTML + CSS + JavaScript enlazada en vivo con almacenamiento local y exportación a Excel.
-- `app/src/test/java/com/example/` — Pruebas unitarias y Robolectric (`ExcelExporterTest`, `ExampleRobolectricTest`).
+El archivo `index.html` en la raíz del repositorio contiene la aplicación web completa lista para funcionar:
 
-## Compilación y pruebas
+1. Sube el proyecto a GitHub desde el menú de configuración (**Push to GitHub**).
+2. En tu repositorio de GitHub entra a **Settings → Pages**.
+3. En **Source**, elige **Deploy from a branch**, selecciona la rama `main` y la carpeta **`/(root)`**, y guarda.
+4. GitHub publicará la URL donde podrás abrir **EXCELFACIL Web** directamente desde cualquier navegador.
 
-```bash
-gradle assembleDebug
-gradle :app:testDebugUnitTest
-```
+## Compilación de la app Android fuera de AI Studio
 
-## Subir a GitHub desde Google AI Studio
+Si clonas el repositorio en tu PC o Android Studio:
 
-Desde el menú de configuración de la plataforma puedes usar directamente la opción **Push to GitHub** para crear o actualizar tu repositorio con estos archivos ya configurados (`.gitignore` excluye artefactos de compilación, `.env` y llaves locales).
+1. Genera el `debug.keystore` local a partir del archivo incluido (en Linux/macOS):
+   ```bash
+   base64 -d debug.keystore.base64 > debug.keystore
+   ```
+   En Windows (PowerShell):
+   ```powershell
+   [IO.File]::WriteAllBytes("debug.keystore", [Convert]::FromBase64String((Get-Content debug.keystore.base64 -Raw)))
+   ```
+2. Compila y ejecuta las pruebas con Gradle:
+   ```bash
+   gradle assembleDebug
+   gradle :app:testDebugUnitTest
+   ```
 
 ---
 

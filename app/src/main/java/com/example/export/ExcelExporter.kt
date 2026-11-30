@@ -210,7 +210,7 @@ $sheetRels
             table.columns.forEachIndexed { cIdx, col ->
                 val ref = "${excelColumnLetter(cIdx)}$excelRow"
                 val raw = row.cells[col.id].orEmpty()
-                if (raw.isEmpty()) {
+                if (raw.isBlank()) {
                     sb.append("""<c r="$ref" s="0"/>""")
                 } else {
                     val colWidth = colWidths.getOrElse(cIdx) { MAX_COL_WIDTH }

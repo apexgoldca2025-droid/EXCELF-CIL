@@ -645,7 +645,26 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.tables) || parsed.tables.length === 0) return null;
+        parsed.tables = parsed.tables.map((t, idx) => ({
+          name: typeof t.name === "string" ? t.name : "Tabla " + (idx + 1),
+          alignment: ["left", "center", "right"].includes(t.alignment) ? t.alignment : "left",
+          boldCells: !!t.boldCells,
+          columns: Array.isArray(t.columns) && t.columns.length > 0
+            ? t.columns.map((c, cIdx) => ({
+                name: typeof c.name === "string" ? c.name : "Título " + (cIdx + 1),
+                type: ["text", "number", "date", "email"].includes(c.type) ? c.type : "text"
+              }))
+            : [{ name: "Nombre", type: "text" }],
+          rows: Array.isArray(t.rows) ? t.rows.map(r => Array.isArray(r) ? r : []) : []
+        }));
+        if (typeof parsed.activeTableIndex !== "number") parsed.activeTableIndex = 0;
+        if (typeof parsed.stepIndex !== "number") parsed.stepIndex = 0;
+        if (parsed.formMode !== "all" && parsed.formMode !== "step") parsed.formMode = "all";
+        if (!parsed.draft || typeof parsed.draft !== "object") parsed.draft = {};
+        return parsed;
       } catch (e) {
         return null;
       }
@@ -768,9 +787,15 @@
     }
 
     function renameActiveTable(newName) {
-      getActiveTable().name = newName || "Tabla";
+      getActiveTable().name = newName;
       saveState();
-      renderTabs();
+      const tabsEl = document.getElementById("tableTabs");
+      const active = getActiveTable();
+      const btns = tabsEl.querySelectorAll(".tab-btn");
+      if (btns[state.activeTableIndex]) {
+        const label = (active.name || "").trim() || "Tabla";
+        btns[state.activeTableIndex].textContent = `${label} (${active.rows.length})`;
+      }
     }
 
     function updateColumn(colIdx, key, value, source) {
@@ -914,7 +939,8 @@
       state.tables.forEach((t, idx) => {
         const btn = document.createElement("button");
         btn.className = "tab-btn" + (idx === state.activeTableIndex ? " active" : "");
-        btn.textContent = `${t.name} (${t.rows.length})`;
+        const displayName = (t.name || "").trim() || `Tabla ${idx + 1}`;
+        btn.textContent = `${displayName} (${t.rows.length})`;
         btn.onclick = () => selectTable(idx);
         tabsEl.appendChild(btn);
       });
@@ -1120,21 +1146,35 @@
     function exportCSV() {
       const table = getActiveTable();
       const lines = [];
-      lines.push(table.columns.map(c => `"${String(c.name).replace(/"/g, '""')}"`).join(","));
+      lines.push(table.columns.map(c => `"${String(c.name || "").toUpperCase().replace(/"/g, '""')}"`).join(","));
       table.rows.forEach(row => {
         lines.push(table.columns.map((_, i) => `"${String(row[i] || "").replace(/"/g, '""')}"`).join(","));
       });
-      downloadBlob("\uFEFF" + lines.join("\r\n"), `${table.name || "tabla"}.csv`, "text/csv;charset=utf-8;");
+      const baseName = ((table.name || "").trim() || "tabla").replace(/[\\/?*\[\]:]/g, "_");
+      downloadBlob("\uFEFF" + lines.join("\r\n"), `${baseName}.csv`, "text/csv;charset=utf-8;");
     }
 
     function exportExcelXLS() {
       const MIN_CHARS = 14;
       const MAX_CHARS = 36;
+      const usedSheetNames = new Set();
 
-      const sheetsXml = state.tables.map(t => {
+      const sheetsXml = state.tables.map((t, tIdx) => {
         const alignCap = (t.alignment || "left");
         const alignProper = alignCap.charAt(0).toUpperCase() + alignCap.slice(1);
         const hStyle = "H_" + alignProper;
+
+        const baseSheet = String(t.name || "")
+          .replace(/[\\/?*\[\]:]/g, " ")
+          .trim()
+          .slice(0, 28) || ("Hoja " + (tIdx + 1));
+        let candidate = baseSheet;
+        let suffix = 2;
+        while (usedSheetNames.has(candidate.toLowerCase())) {
+          candidate = baseSheet.slice(0, 25) + "_" + suffix;
+          suffix++;
+        }
+        usedSheetNames.add(candidate.toLowerCase());
 
         const colCharWidths = t.columns.map((c, idx) => {
           const hLen = String(c.name || "").toUpperCase().length;
@@ -1157,20 +1197,21 @@
         const dataRows = t.rows.map(r => {
           const cells = t.columns.map((c, idx) => {
             const val = String(r[idx] || "");
-            if (val === "") {
+            const trimmed = val.trim();
+            if (trimmed === "") {
               return `<Cell ss:StyleID="Empty"/>`;
             }
             const colChars = colCharWidths[idx] || MAX_CHARS;
             const needsWrap = val.length > (colChars - 2) || val.indexOf("\n") !== -1;
             const prefix = (t.boldCells ? "B" : "D") + (needsWrap ? "W_" : "_");
             const dStyle = prefix + alignProper;
-            const isNum = !isNaN(Number(val)) && c.type === "number";
+            const isNum = c.type === "number" && Number.isFinite(Number(trimmed));
             return `<Cell ss:StyleID="${dStyle}"><Data ss:Type="${isNum ? "Number" : "String"}">${escapeHtml(val)}</Data></Cell>`;
           }).join("");
           return `<Row>${cells}</Row>`;
         }).join("");
 
-        const safeSheet = escapeHtml(t.name.slice(0, 31) || "Hoja");
+        const safeSheet = escapeAttr(candidate);
         return `<Worksheet ss:Name="${safeSheet}"><Table>${colsDef}<Row>${headerCells}</Row>${dataRows}</Table></Worksheet>`;
       }).join("");
 
